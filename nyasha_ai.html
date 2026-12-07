@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a12">
+<meta name="description" content="Nyasha AI — friendly thoughts, advice and creative ideas.">
+<title>Nyasha AI</title>
+<style>
+:root {
+  --bg:#080a12; --panel:#101522; --panel2:#151b2b; --text:#f4f6ff;
+  --muted:#a4adc4; --pink:#ff55c8; --blue:#70eaff; --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1a1230 0,transparent 38%),radial-gradient(ellipse at 90% 25%,#0b2534 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input{font:inherit}
+.app{max-width:1100px;margin:auto;min-height:100vh;padding:22px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#21172d,#102633);border:1px solid #34364c;box-shadow:0 0 25px #ff55c822;position:relative;overflow:hidden}
+.logo svg{width:32px;height:32px}
+.brand h1{font-size:1.2rem;margin:0;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.status{color:#bcefff;background:#10232b;border:1px solid #214754;border-radius:99px;padding:7px 12px;font-size:.78rem;white-space:nowrap}
+main{flex:1;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;padding:25px 0}
+aside,.chat{background:rgba(16,21,34,.83);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px)}
+aside{padding:20px;height:fit-content}
+.aside-title{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin:0 0 13px}
+.mood{padding:17px;border-radius:16px;background:linear-gradient(135deg,#21162c,#112531);margin-bottom:20px}
+.mood h2{font-size:1rem;margin:0 0 7px}
+.mood p{font-size:.86rem;color:#c2c9dc;margin:0}
+.quick{display:grid;gap:9px}
+.quick button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;cursor:pointer;transition:.2s}
+.quick button:hover{border-color:#6b7aab;transform:translateY(-1px)}
+.quick span{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.chat{display:flex;flex-direction:column;min-height:540px;overflow:hidden}
+.chat-head{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.chat-head h2{margin:0;font-size:1rem}
+.chat-head p{margin:3px 0 0;color:var(--muted);font-size:.8rem}
+.orb{width:37px;height:37px;border-radius:12px;background:#171d2b;display:grid;place-items:center;position:relative}
+.orb:before{content:"";position:absolute;inset:-3px;border-radius:14px;border:2px solid transparent;background:conic-gradient(var(--pink),var(--blue),var(--pink)) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spin 3.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.messages{padding:23px;display:flex;flex-direction:column;gap:16px;flex:1;overflow-y:auto;max-height:60vh}
+.message{max-width:85%;padding:13px 16px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#171d2b;border:1px solid #282f42;border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:linear-gradient(120deg,#402044,#17364a);border:1px solid #624164;border-bottom-right-radius:5px}
+.message small{display:block;color:var(--muted);font-size:.7rem;margin-bottom:5px}
+.composer{padding:16px;border-top:1px solid var(--line);display:flex;gap:10px}
+.composer input{flex:1;min-width:0;background:#090d17;border:1px solid #30384d;border-radius:14px;padding:14px 16px;color:var(--text);outline:none}
+.composer input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #70eaff16}
+.send{border:0;border-radius:14px;padding:0 20px;background:linear-gradient(120deg,var(--pink),#a76aff,var(--blue));color:#080a12;font-weight:750;cursor:pointer}
+.send:hover{filter:brightness(1.08)}
+footer{text-align:center;color:#747f98;font-size:.76rem;padding:12px}
+.disclaimer{font-size:.72rem;color:#7f8aa3;text-align:center;padding:0 16px 13px}
+@media(max-width:760px){.app{padding:13px}main{grid-template-columns:1fr;gap:14px;padding:17px 0}.chat{min-height:480px}aside{order:2}.chat{order:1}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.messages{max-height:55vh}.status{font-size:.7rem;padding:6px 9px}}
+@media(max-width:420px){.brand h1{font-size:1.05rem}.brand p{font-size:.72rem}.logo{width:42px;height:42px}.quick{grid-template-columns:1fr 1fr}.composer{padding:11px}.send{padding:0 14px}.message{max-width:94%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="logo" aria-label="Nyasha AI logo">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M8 28V12l24 16V12" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 20h14" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+        <defs><linearGradient id="g" x1="8" y1="12" x2="32" y2="28"><stop stop-color="#ff55c8"/><stop offset="1" stop-color="#70eaff"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div><h1>Nyasha AI</h1><p>Your friendly space for thoughts & ideas</p></div>
+  </div>
+  <div class="status">✦ Ready to help</div>
+</header>
+<main>
+  <aside>
+    <section class="mood">
+      <h2>One thought for today ✨</h2>
+      <p id="daily">Small steps still move you forward. Keep going at your own pace.</p>
+    </section>
+    <p class="aside-title">Explore Nyasha</p>
+    <div class="quick">
+      <button data-prompt="Give me a motivational thought for today.">✦ Motivation<span>A little encouragement</span></button>
+      <button data-prompt="Give me thoughtful advice for a challenge.">♡ Advice<span>Think it through</span></button>
+      <button data-prompt="Suggest some hobbies and preferences I might explore.">☻ Preferences<span>Discover your interests</span></button>
+      <button data-prompt="Give me five creative ideas for a project.">✧ Ideas<span>Start something new</span></button>
+      <button data-prompt="Help me make a simple plan for my goals.">◎ Goal planner<span>One step at a time</span></button>
+      <button data-prompt="Tell me a fun positive fact or thought.">☼ Something fun<span>Brighten the moment</span></button>
+    </div>
+  </aside>
+  <section class="chat" aria-label="Chat with Nyasha AI">
+    <div class="chat-head">
+      <div class="orb"><span>✦</span></div>
+      <div><h2>Chat with Nyasha</h2><p>Kind words, practical ideas, no judgement.</p></div>
+    </div>
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="message bot"><small>NYASHA AI</small>Hey there! I'm Nyasha AI 🌸
+
+You can ask me for motivation, advice, ideas, study tips, or help choosing what to try next. What's on your mind?</div>
+    </div>
+    <form class="composer" id="chatForm">
+      <input id="userInput" autocomplete="off" maxlength="1000" placeholder="Ask Nyasha anything..." aria-label="Your message">
+      <button class="send" type="submit">Send ↗</button>
+    </form>
+    <div class="disclaimer">This demo uses friendly built-in replies. For real AI conversations, connect a secure AI backend.</div>
+  </section>
+</main>
+<footer>Made with care · Nyasha AI</footer>
+</div>
+<script>
+const messages = document.getElementById('messages');
+const input = document.getElementById('userInput');
+const form = document.getElementById('chatForm');
+
+const dailyThoughts = [
+  "Small steps still move you forward. Keep going at your own pace.",
+  "You don't need to have everything figured out to begin.",
+  "Progress can be quiet. Give yourself credit for showing up.",
+  "A new idea can start with one curious question.",
+  "Rest is part of a good plan, not a failure of one."
+];
+document.getElementById('daily').textContent =
+  dailyThoughts[new Date().getDate() % dailyThoughts.length];
+
+function addMessage(text, who) {
+  const el = document.createElement('div');
+  el.className = 'message ' + who;
+  const label = document.createElement('small');
+  label.textContent = who === 'user' ? 'YOU' : 'NYASHA AI';
+  el.appendChild(label);
+  el.appendChild(document.createTextNode(text));
+  messages.appendChild(el);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function replyTo(message) {
+  const m = message.toLowerCase();
+  if (/motivat|inspir|encourag|confidence|give up/.test(m))
+    return "Here's a thought for you 🌟: You don't have to be perfect to make progress. Choose one small action you can take today, and let that be enough to get started.";
+  if (/advice|problem|challenge|stress|worried|decision/.test(m))
+    return "Let's approach it calmly. First, describe the situation clearly. Then separate what you can control from what you can't, consider a few options, and choose the safest next step. You can also talk it through with someone you trust.";
+  if (/idea|creative|project|business|website|app/.test(m))
+    return "Idea sparks ✨\n• Create a simple study planner or revision website.\n• Start a kindness or encouragement wall.\n• Design a useful school-life app.\n• Make a mini guide sharing a skill you know.\nWhich one sounds interesting to develop?";
+  if (/preference|prefer|hobby|interest|choose|recommend/.test(m))
+    return "You could explore a few options and notice what feels enjoyable: drawing or design, music, coding, reading, sport, photography, or helping with a community project. Try one casually and see what you like—your preferences can change.";
+  if (/study|school|exam|homework|learn/.test(m))
+    return "Study tip 📚: Try 25 minutes of focused work, then take a short break. Write down the main points in your own words and practise a few questions. Start with the topic that feels most manageable.";
+  if (/goal|plan|routine|organis/.test(m))
+    return "Let's make it simple: 1) Choose one clear goal. 2) Break it into tiny tasks. 3) Pick the first task and when you'll do it. 4) Check your progress and adjust without being harsh on yourself.";
+  if (/sad|lonely|down|upset|feel/.test(m))
+    return "I'm sorry things feel difficult right now. You deserve patience and support. It may help to take a gentle pause, name what you're feeling, and speak with a trusted person if it is weighing on you. You don't have to handle everything alone.";
+  if (/hello|hi\b|hey|sup/.test(m))
+    return "Hey! 😊 What's on your mind today—motivation, advice, a fresh idea, or something else?";
+  if (/thank/.test(m))
+    return "You're welcome! 🌸 Take what helps, and remember that you can move forward one step at a time.";
+  return "That's worth thinking about. A helpful starting point is to clarify what you want, explore two or three possibilities, and choose one small next step. If you tell me a little more about the situation, I can suggest more specific ideas.";
+}
+
+function sendMessage(text) {
+  const clean = text.trim();
+  if (!clean) return;
+  addMessage(clean, 'user');
+  input.value = '';
+  const typing = document.createElement('div');
+  typing.className = 'message bot';
+  typing.textContent = 'Nyasha is thinking…';
+  messages.appendChild(typing);
+  messages.scrollTop = messages.scrollHeight;
+  // Demo response. Replace with a secure backend API call for real AI.
+  window.setTimeout(() => {
+    typing.remove();
+    addMessage(replyTo(clean), 'bot');
+  }, 450);
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  sendMessage(input.value);
+});
+document.querySelectorAll('[data-prompt]').forEach(button => {
+  button.addEventListener('click', () => sendMessage(button.dataset.prompt));
+});
+</script>
+</body>
+</html>
